@@ -6,6 +6,8 @@ Let's say we have an IR to AMD64 compiler. With such, compiling would go like th
 CIL -> IR -> Native AMD64 code
 ```
 
-By design, the CIL to IR compiler should take the most time out of the whole compilation process. This is because it handles everything .NET. The IL to the specific architecture compiler should know nothing about the previous language (for example CIL). It should also be blazing fast, as it should (almost) be a 1:1 copy of the IR instructions, but wth x86 opcodes and operand encoding.
+There are essentially 2 major stages.
 
-**Note**: The IR has been designed around x86, and so does a pretty bad job at being translated to other architectures (such as ARM). Such architectures are and probably will not be supported, unless the design of the IR changes over time.
+By design, the CIL to IR compiler only knows about CIL stuff. As such, any lower-level compilers (e.g. IR to AMD64) doesn't know anything about CIL or what happened previously.
+
+This makes it much easier to port other languages to native code (e.g. Java), since we'd only have to write a Java to IR compiler, and then we can use the existing IR to native code compilers.
