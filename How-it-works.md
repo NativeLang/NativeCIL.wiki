@@ -8,6 +8,6 @@ CIL -> IR -> Native AMD64 code
 
 There are essentially 2 major stages.
 
-By design, the CIL to IR compiler only knows about CIL stuff. As such, any lower-level compilers (e.g. IR to AMD64) doesn't know anything about CIL or what happened previously.
+By design, the CIL to IR compiler only knows about CIL stuff. As such, any lower-level compilers (e.g. IR to AMD64) don't know anything about CIL or what happened previously.
 
 This makes it much easier to port other languages to native code (e.g. Java), since we'd only have to write a Java to IR compiler, and then we can use the existing IR to native code compilers.
